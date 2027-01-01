@@ -26,8 +26,8 @@ const plan = {
         16.5,
         8.1
       ],
-      "art": "../beijing-04/original/01-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/01-new.png"
     },
     "2": {
       "id": 2,
@@ -55,8 +55,8 @@ const plan = {
         13.68,
         2.94
       ],
-      "art": "../beijing-05/original/02-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-05/original/02-new.png"
     },
     "3": {
       "id": 3,
@@ -84,8 +84,8 @@ const plan = {
         16.2648,
         10.45
       ],
-      "art": "../beijing-04/original/03-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/03-new.png"
     },
     "4": {
       "id": 4,
@@ -113,8 +113,8 @@ const plan = {
         10.01,
         7.64
       ],
-      "art": "../beijing-04/original/04-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/04-new.png"
     },
     "5": {
       "id": 5,
@@ -142,8 +142,8 @@ const plan = {
         15.029,
         7.286
       ],
-      "art": "../beijing-04/original/05-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/05-new.png"
     },
     "6": {
       "id": 6,
@@ -171,8 +171,8 @@ const plan = {
         15.2,
         7.5
       ],
-      "art": "../beijing-04/original/06-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/06-new.png"
     },
     "7": {
       "id": 7,
@@ -200,8 +200,8 @@ const plan = {
         13.0,
         6.0
       ],
-      "art": "../beijing-04/original/07-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/07-new.png"
     },
     "8": {
       "id": 8,
@@ -226,8 +226,8 @@ const plan = {
       "Z": 0.772,
       "note": "枣树、陶瓮和偏门，可复用为生活里院",
       "old": null,
-      "art": "../beijing-04/original/08-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/08-new.png"
     },
     "9": {
       "id": 9,
@@ -255,37 +255,34 @@ const plan = {
         14.53,
         7.88
       ],
-      "art": "../beijing-04/original/09-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/09-new.png"
     },
     "10": {
       "id": 10,
-      "name": "宣武铁器铺",
+      "name": "宣武珠宝行",
       "zone": "A",
       "lot": [
         35.0,
-        147.0,
-        17.0,
-        12.0
+        144.0,
+        32.0,
+        15.0
       ],
       "door": [
         43.5,
         159.0
       ],
       "hall": [
-        10.74,
-        6.6
+        16.0,
+        7.2
       ],
-      "eave": 3.9,
-      "ridge": 6.4,
+      "eave": 5.85,
+      "ridge": 7.45,
       "Z": 0.613,
-      "note": "东炉棚另占五米，锻造避开住户",
-      "old": [
-        10.74,
-        6.599
-      ],
-      "art": "../beijing-04/original/10-new.png",
-      "change": "A"
+      "note": "西侧二层宝楼，东院穿花墙入验宝轩，门轴朝南",
+      "old": null,
+      "change": "A",
+      "art": "original/jewel-a.png"
     },
     "11": {
       "id": 11,
@@ -313,8 +310,8 @@ const plan = {
         5.7444,
         4.4622
       ],
-      "art": "../beijing-05/original/11-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-05/original/11-new.png"
     },
     "12": {
       "id": 12,
@@ -342,8 +339,8 @@ const plan = {
         10.8798,
         5.5275
       ],
-      "art": "../beijing-04/original/12-new.png",
-      "change": "B"
+      "change": "B",
+      "art": "../beijing-04/original/12-new.png"
     },
     "13": {
       "id": 13,
@@ -371,8 +368,8 @@ const plan = {
         10.1174,
         5.55
       ],
-      "art": "../beijing-05/original/13-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-05/original/13-new.png"
     },
     "14": {
       "id": 14,
@@ -400,8 +397,8 @@ const plan = {
         8.0,
         6.0
       ],
-      "art": "../beijing-04/original/14-new.png",
-      "change": "B"
+      "change": "B",
+      "art": "../beijing-04/original/14-new.png"
     },
     "15": {
       "id": 15,
@@ -429,8 +426,8 @@ const plan = {
         13.0,
         7.2
       ],
-      "art": "../beijing-05/original/15-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-05/original/15-new.png"
     },
     "16": {
       "id": 16,
@@ -458,8 +455,8 @@ const plan = {
         9.7664,
         5.2512
       ],
-      "art": "../beijing-04/original/16-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/16-new.png"
     },
     "17": {
       "id": 17,
@@ -487,8 +484,8 @@ const plan = {
         12.6916,
         6.0302
       ],
-      "art": "../beijing-05/original/17-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-05/original/17-new.png"
     },
     "18": {
       "id": 18,
@@ -516,8 +513,8 @@ const plan = {
         12.41,
         6.0092
       ],
-      "art": "../beijing-05/original/18-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-05/original/18-new.png"
     },
     "19": {
       "id": 19,
@@ -545,8 +542,8 @@ const plan = {
         8.41,
         4.4
       ],
-      "art": "../beijing-04/original/19-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/19-new.png"
     },
     "20": {
       "id": 20,
@@ -574,8 +571,8 @@ const plan = {
         7.82,
         5.62
       ],
-      "art": "../beijing-04/original/20-new.png",
-      "change": "B"
+      "change": "B",
+      "art": "../beijing-04/original/20-new.png"
     },
     "21": {
       "id": 21,
@@ -603,8 +600,8 @@ const plan = {
         7.68,
         5.44
       ],
-      "art": "../beijing-04/original/21-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/21-new.png"
     },
     "22": {
       "id": 22,
@@ -632,8 +629,8 @@ const plan = {
         9.8,
         5.82
       ],
-      "art": "../beijing-04/original/22-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/22-new.png"
     },
     "23": {
       "id": 23,
@@ -661,8 +658,8 @@ const plan = {
         7.2,
         6.2
       ],
-      "art": "../beijing-04/original/23-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/23-new.png"
     },
     "24": {
       "id": 24,
@@ -690,8 +687,8 @@ const plan = {
         5.5,
         6.4
       ],
-      "art": "../beijing-04/original/24-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/24-new.png"
     },
     "25": {
       "id": 25,
@@ -719,8 +716,8 @@ const plan = {
         7.3,
         6.6
       ],
-      "art": "../beijing-04/original/25-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/25-new.png"
     },
     "26": {
       "id": 26,
@@ -748,8 +745,8 @@ const plan = {
         8.76,
         7.45
       ],
-      "art": "../beijing-04/original/26-new.png",
-      "change": "A"
+      "change": "A",
+      "art": "../beijing-04/original/26-new.png"
     }
   },
   "frames": [
@@ -825,5 +822,191 @@ const plan = {
       "x": 172.5,
       "y": 203.0
     }
-  ]
+  ],
+  "proofs": [
+    {
+      "id": "A",
+      "label": "ImageGen A",
+      "tool": "OpenAI ImageGen",
+      "title": "翠瓦宝楼",
+      "note": "西窗陈列玉镯与珊瑚，东窗摆凤冠和珍珠。留意二层右侧的收檐。",
+      "size": [
+        1774,
+        887
+      ],
+      "art": "original/jewel-a.png",
+      "preview": "preview/jewel-a.webp"
+    },
+    {
+      "id": "B",
+      "label": "ImageGen B",
+      "tool": "OpenAI ImageGen",
+      "title": "临街显宝亭",
+      "note": "显宝亭伸到街边，右侧敞开金工作坊，透过院门能看到炉火和琢玉机。",
+      "size": [
+        1774,
+        887
+      ],
+      "art": "original/jewel-b.png",
+      "preview": "preview/jewel-b.webp"
+    },
+    {
+      "id": "flow01",
+      "label": "Flow 01",
+      "tool": "Google Flow",
+      "title": "宝楼窄檐",
+      "note": "二层檐口收在山墙边。东院验宝轩的瓦面中间多出一道斜脊。",
+      "size": [
+        2720,
+        1530
+      ],
+      "art": "original/jewel-flow01.png",
+      "preview": "preview/jewel-flow01.webp"
+    },
+    {
+      "id": "flow02",
+      "label": "Flow 02",
+      "tool": "Google Flow",
+      "title": "宝楼挑檐",
+      "note": "二层两侧挑檐展开，验宝轩单独起脊，低廊退到花墙后面。",
+      "size": [
+        2720,
+        1530
+      ],
+      "art": "original/jewel-flow02.png",
+      "preview": "preview/jewel-flow02.webp"
+    }
+  ],
+  "gaps": {
+    "1": [
+      4.5048,
+      4.7093,
+      4.8592
+    ],
+    "2": [
+      5.6816,
+      5.8539,
+      5.9802
+    ],
+    "3": [
+      2.0138,
+      2.3895,
+      2.6651
+    ],
+    "4": [
+      1.5667,
+      2.0346,
+      2.3778
+    ],
+    "5": [
+      1.0869,
+      1.2312,
+      1.3371
+    ],
+    "6": [
+      4.06,
+      4.2468,
+      4.3838
+    ],
+    "7": [
+      3.1706,
+      3.394,
+      3.5578
+    ],
+    "8": [
+      2.1246,
+      2.5952,
+      2.9403
+    ],
+    "9": [
+      null,
+      null,
+      null
+    ],
+    "10": [
+      1.5806,
+      2.049,
+      2.3925
+    ],
+    "11": [
+      null,
+      null,
+      null
+    ],
+    "12": [
+      8.3924,
+      8.4018,
+      8.4087
+    ],
+    "13": [
+      8.3544,
+      8.3638,
+      8.3706
+    ],
+    "14": [
+      null,
+      null,
+      null
+    ],
+    "15": [
+      null,
+      null,
+      null
+    ],
+    "16": [
+      null,
+      null,
+      null
+    ],
+    "17": [
+      7.1389,
+      7.182,
+      7.2137
+    ],
+    "18": [
+      4.071,
+      4.2847,
+      4.4413
+    ],
+    "19": [
+      4.1151,
+      4.302,
+      4.439
+    ],
+    "20": [
+      2.9072,
+      3.2773,
+      3.5487
+    ],
+    "21": [
+      3.8535,
+      4.2442,
+      4.3812
+    ],
+    "22": [
+      2.263,
+      2.6805,
+      2.9866
+    ],
+    "23": [
+      1.7111,
+      2.0485,
+      2.296
+    ],
+    "24": [
+      1.3723,
+      1.734,
+      1.9993
+    ],
+    "25": [
+      1.3545,
+      1.7162,
+      1.9815
+    ],
+    "26": [
+      5.1813,
+      5.1982,
+      5.2106
+    ]
+  }
 };

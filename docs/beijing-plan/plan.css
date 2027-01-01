@@ -126,3 +126,25 @@ td:first-child{white-space:nowrap}
   #tabs button{font-size:.74rem;padding-inline:3px}
   .heading span{font-size:.72rem}
 }
+
+.heading #j-jump{margin-left:auto}
+#data div{gap:6px}
+#data dd{text-align:right}
+#data div:last-child dd{font-size:.82rem}
+#data dt{white-space:nowrap}
+@media(min-width:691px) and (max-width:1000px){
+  aside #data{grid-area:2/2/6/3}
+  aside #pair{grid-area:6/1}
+  aside .brief{grid-area:6/2;margin:0}
+}
+@media(max-width:690px){
+  #tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  #tabs button{font-size:.86rem;min-height:32px}
+  .heading{align-items:center;justify-content:space-between}
+  .heading>span{display:none}
+  .heading #j-jump{font-size:.86rem}
+}
+
+#jewels .j-foot #j-share{display:inline-flex;color:var(--jade);padding:4px 0;font-size:14px;margin-left:auto}
+#jewels .j-foot #j-share:hover{color:var(--accent);background:none}
+@media(max-width:740px){#jewels .j-foot #j-share{margin-left:0}}

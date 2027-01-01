@@ -1,0 +1,60 @@
+/* 珠宝行原画。画面裁切只作用于对照窗，点击后显示完整原画。 */
+#j-jump{font:600 .92rem/1.5 "PingFang SC",sans-serif;color:#93422e;white-space:nowrap}
+#j-jump:hover,#jewels a:hover{text-decoration:underline;text-underline-offset:4px}
+#proofs:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:11px 0 3px;grid-column:1}
+#proofs button{display:block;padding:3px 1px 4px;min-width:0;background:#fffdf8;color:#274a42;border:1px solid #c7c6b7;border-radius:4px;font:500 clamp(10px,.78vw,12px)/1.6 -apple-system,sans-serif;white-space:nowrap}
+#proofs img{width:100%;aspect-ratio:16/9;object-fit:contain;margin-bottom:3px}
+#proofs button[aria-pressed=true]{box-shadow:0 0 0 1px #225449;border-color:#225449;color:#fff;background:#225449}
+#proofs button:hover{border-color:#225449}
+#proofs:not([hidden])~#pair{font-weight:600}
+#jewels{--j-green:#204c43;--j-red:#96462e;--j-line:#c9c7b7;--j-ground:#f1ecdf;--j-ink:#1b3832;--j-font:"Songti SC",STSong,SimSun,serif;color:var(--j-ink);border-top:2px solid var(--j-green);padding:clamp(15px,1.5vw,28px) 0 0;margin-top:30px;scroll-margin-top:8px}
+#jewels :is(p,h2,figure){margin:0}
+#jewels a{color:var(--j-green);text-decoration:none;font-size:14px}
+#jewels :is(.j-head,.j-foot,.j-band,figcaption,.j-tools,.j-pager){display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#jewels .j-head{justify-content:space-between;align-items:flex-end}
+#jewels .j-kicker{color:var(--j-red);letter-spacing:.14em;font-size:12px;font-weight:600}
+#jewels h2{font:600 clamp(26px,2.5vw,40px)/1.35 var(--j-font);letter-spacing:.08em;margin-top:4px}
+#jewels .j-sub{font-size:14px;color:#58655d;margin:8px 0 16px}
+#jewels .j-tools,#jewels .j-pager{gap:3px;background:#ebe9df;border-radius:6px;padding:3px}
+#jewels button{font:inherit;color:inherit;display:block;transition:none;border:0;padding:0;margin:0;cursor:pointer;background:transparent}
+#jewels :is(.j-tools,.j-pager,.j-band) button{border-radius:4px;font-size:14px;line-height:1.5;padding:8px 15px;white-space:nowrap}
+#jewels button:hover{background:#fffdf7}
+#jewels button[aria-pressed=true],#jewels #j-close{background:var(--j-green);color:#fff}
+#jewels .j-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(16px,2vw,34px)}
+#jewels figure{min-width:0;display:flex;flex-direction:column;border-top:1px solid var(--j-line)}
+#jewels figcaption{font:600 clamp(17px,1.35vw,22px)/1.4 var(--j-font);padding:11px 0;gap:10px}
+#jewels figcaption b{font:600 14px/1.5 system-ui,sans-serif;color:var(--j-red)}
+#jewels figure[data-type^="flow"] b{color:#196b60}
+#jewels figcaption a{margin-left:auto;font:400 13px/1.5 system-ui,sans-serif}
+#jewels .j-image{width:100%;aspect-ratio:2/1;background:var(--j-ground);cursor:zoom-in;position:relative;overflow:hidden;border-radius:3px}
+#jewels .j-image:hover{outline:2px solid #598377;outline-offset:0}
+#jewels .j-image img{display:block;width:100%;height:100%;object-fit:contain;max-width:none}
+#jewels figure p{color:#43544e;font-size:14px;line-height:1.7;margin-top:8px}
+#jewels .j-foot{border-top:1px solid var(--j-line);padding:14px 0;color:#58655d;justify-content:space-between;margin-top:20px;font-size:13px}
+#jewels:not([data-area="whole"]) .j-image img{position:absolute;width:var(--scale);left:var(--x);top:var(--y);height:auto}
+#jewels[data-area="roof"] .j-image{aspect-ratio:2.96/1;--scale:148%;--x:0%;--y:2%}
+#jewels[data-area="roof"] [data-type^="flow"] .j-image{--scale:145%;--x:-1%;--y:2%}
+#jewels[data-area="roof"] [data-type="flow01"] .j-image{--scale:158%;--x:-7%}
+#jewels[data-area="east"] .j-image{--scale:220%;--x:-120%;--y:-50%}
+#jewels[data-area="east"] [data-type="B"] .j-image{--scale:213%;--x:-113%;--y:-41%}
+#jewels[data-area="east"] [data-type^="flow"] .j-image{--scale:219%;--x:-119%;--y:-65%}
+#jewels[data-area="shop"] .j-image{--scale:151%;--x:-.5%;--y:-47%}
+#jewels[data-area="shop"] [data-type^="flow"] .j-image{--scale:148%;--x:-1%;--y:-62%}
+body:has(#j-light[open]){overflow:hidden}
+#j-light{padding:0 1.5vw;border:0;width:min(96vw,2200px);max-width:none;background:#f7f4eb;color:var(--j-ink);max-height:95vh;max-height:95dvh;overflow:auto}
+#j-light::backdrop{background:#0c221fd9}
+#jewels .j-band{padding:12px 0}
+#jewels .j-band a{margin-left:auto}
+#jewels .j-large img{width:100%;height:auto;max-height:calc(95vh - 146px);max-height:calc(95dvh - 146px);object-fit:contain}
+#jewels .j-pager{margin:12px auto;width:fit-content;max-width:100%;justify-content:center}
+@media(max-width:740px){
+ #jewels .j-grid{grid-template-columns:1fr;gap:14px}
+ #jewels .j-tools,#jewels .j-pager{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #jewels :is(.j-tools,.j-pager,.j-band) button{font-size:clamp(11px,3.2vw,14px);padding:8px 1px}
+ #jewels .j-band{gap:6px;font-size:13px}
+ #jewels #j-close{padding:7px 11px}
+ #jewels .j-sub,#jewels figure p{font-size:13px}
+ #jewels figcaption{padding:9px 0}
+ #jewels .j-foot{font-size:12px}
+ #proofs button{font-size:clamp(10px,2.9vw,13px)}
+}

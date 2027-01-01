@@ -5,13 +5,13 @@ const view = $('view'), paper = $('paper'), map = $('map'), pins = $('pins');
 const tabs = Array.from(document.querySelectorAll('[data-tab]'));
 const lots = Object.values(plan.lots);
 const number = n => String(n).padStart(2, '0');
-const label = l => number(l.id) + '　' + l.name + ' · ' + l.zone;
+const label = l => number(l.id) + '　' + l.name + ' · ' + l.zone + ' 区';
 const metres = a => a.map(v => +v.toFixed(2)).join(' × ') + ' m';
 
 // Sheet width, height, and the offset of the town's NW corner in drawing units.
 const bounds = {
   city: [446,344,10,28], clean: [344,300,0,0], terrain: [446,344,10,28],
-  streets: [372,332,10,18], courtyards: [256,187,0,0]
+  streets: [372,332,10,18], courtyards: [256,187,0,0], market: [304,234,0,0]
 };
 const insets = {
   2: [7,29,76.32,139.92], 18: [90,29,157.68,75.92],
@@ -22,10 +22,12 @@ const hints = {
   clean: '北在上，西北角为原点。X 向东，Y 向南。点选建筑可看用地范围。',
   terrain: '陆地等高距 0.20 米，水下等深距 0.50 米。右侧剖面穿过北坊渠和前三门河。',
   streets: '朱线指向宫城，紫标是四对双向传送。宫城只可远望，26 栋建筑的外门均接入街巷。',
+  market: '从正阳桥入市。左图沿青色虚线看赶集环路，右图看城根和胡同，下方比较棚高与牌坊梁下净空。',
   courtyards: '点选锦衣卫、轿作、字画楼或酒铺，再按「定位」回到全城对应位置。'
 };
 
 let sheet, selected, zoom = 1, drag, moved = false;
+const review = mountReview(plan.proofs, () => locate(plan.lots[10]));
 function center() {
   const r = view.getBoundingClientRect(), p = paper.getBoundingClientRect();
   return [(r.left + view.clientWidth / 2 - p.left) / p.width,
@@ -49,23 +51,22 @@ function fit(z, at = center()) {
   view.scrollTop = at[1] * height - view.clientHeight / 2;
   $('less').disabled = zoom <= 1;
   $('more').disabled = zoom >= 12;
-  const src = 'maps/' + sheet + (zoom > 1 ? '.png' : '.webp');
+  const src = 'maps/' + sheet + (zoom > 1 ? '.png' : '.webp') + '?v=10-4';
   if (map.getAttribute('src') !== src) map.src = src;
 }
 
 function choose(lot) {
   selected = lot;
   $('sel').value = lot.id;
-  $('art').href = lot.art;
-  $('thumb').src = lot.art.replace('/original/', '/preview/').replace('.png', '.webp');
-  $('thumb').alt = lot.name + '原画';
-  $('caption').textContent = lot.note + '。';
-  $('pair').href = lot.art.split('original/')[0] + '#b' + number(lot.id);
+  review.show(lot, lot.art.split('original/')[0] + '#b' + number(lot.id));
+  const clearance = plan.gaps[lot.id];
   const stats = [
     ['用地', metres(lot.lot.slice(2))], ['面积', lot.lot[2] * lot.lot[3] + ' m²'],
     ['现用屋面', lot.old ? metres(lot.old) : '无同型实测'], ['拟用主檐', metres(lot.hall)],
     ['檐高与脊高', lot.eave + ' / ' + lot.ridge + ' m'], ['门轴 X、Y', lot.door.join('，')],
-    ['入口标高', '+' + lot.Z.toFixed(2) + ' m']
+    ['入口标高', '+' + lot.Z.toFixed(2) + ' m'],
+    ['门前预检', clearance[0] == null ? '无前景交会' :
+      clearance.map((v,i) => '脚胸头'[i] + ' ' + v.toFixed(2)).join(' · ') + ' m']
   ];
   $('data').replaceChildren(...stats.map(([key,value]) => {
     const row = document.createElement('div');
@@ -82,7 +83,7 @@ function show(key, lot = selected) {
   sheet = key;
   if (key === 'courtyards' && !insets[lot.id]) lot = plan.lots[2];
   const [w,h,left,top] = bounds[key];
-  $('orig').href = 'maps/' + key + '.png';
+  $('orig').href = 'maps/' + key + '.png?v=10-4';
   $('info').textContent = hints[key];
   for (const tab of tabs) {
     const active = tab.dataset.tab === key;
@@ -91,7 +92,7 @@ function show(key, lot = selected) {
   }
   pins.replaceChildren();
   for (const item of lots) {
-    const rect = key === 'courtyards' ? insets[item.id] : item.lot;
+    const rect = key === 'market' ? null : key === 'courtyards' ? insets[item.id] : item.lot;
     if (!rect) continue;
     const [x,y,a,b] = rect;
     const pin = document.createElement('button');
@@ -109,7 +110,7 @@ function show(key, lot = selected) {
   fit(1, [.5,.5]);
 }
 function locate(lot) {
-  if (sheet === 'courtyards') show('city', lot);
+  if (sheet === 'courtyards' || sheet === 'market') show('city', lot);
   else choose(lot);
   fit(3.5, lotCenter());
 }
@@ -155,32 +156,44 @@ for (const frame of plan.frames) {
   $('frames').append(a);
 }
 
-let feedback;
-$('share').onclick = async () => {
+async function share(button, compare) {
   const url = new URL(location.pathname, location.origin);
-  url.searchParams.set('sheet', sheet);
-  url.searchParams.set('b', number(selected.id));
-  if (zoom > 1) {
-    url.searchParams.set('z', +zoom.toFixed(3));
-    url.searchParams.set('at', center().map(n => n.toFixed(4)).join(','));
+  url.searchParams.set('b', compare ? '10' : number(selected.id));
+  if (selected.id === 10 || compare) url.searchParams.set('art', review.id);
+  if (review.area !== 'whole') url.searchParams.set('area', review.area);
+  if (compare) url.hash = 'jewels';
+  else {
+    url.searchParams.set('sheet', sheet);
+    if (zoom > 1) {
+      url.searchParams.set('z', +zoom.toFixed(3));
+      url.searchParams.set('at', center().map(n => n.toFixed(4)).join(','));
+    }
   }
   try {
     await navigator.clipboard.writeText(url.href);
-    const status = $('share').querySelector('span');
+    const status = button.querySelector('span');
     status.textContent = '已复制';
-    clearTimeout(feedback);
-    feedback = setTimeout(() => { status.textContent = '复制链接'; }, 1800);
+    clearTimeout(button.feedback);
+    button.feedback = setTimeout(() => { status.textContent = compare ? '复制四稿链接' : '复制链接'; }, 1800);
   } catch {
-    window.prompt('复制当前图纸与建筑的链接', url.href);
+    window.prompt('复制链接', url.href);
   }
-};
+}
+$('share').onclick = e => share(e.currentTarget, false);
+const copyReview = $('share').cloneNode(true);
+copyReview.id = 'j-share';
+copyReview.querySelector('span').textContent = '复制四稿链接';
+copyReview.onclick = e => share(e.currentTarget, true);
+$('j-return').before(copyReview);
 
 const params = new URLSearchParams(location.search);
-const initial = lots.find(l => l.id === Number(params.get('b'))) || plan.lots[2];
-const tab = tabs.find(t => t.dataset.tab === params.get('sheet')) || tabs[0];
+const hashLot = /^#b(\d+)$/.exec(location.hash);
+const initial = plan.lots[Number(hashLot?.[1] || params.get('b'))] || plan.lots[10];
+const tab = tabs.find(t => t.dataset.tab === (params.get('sheet') || location.hash.slice(1))) || tabs[0];
 show(tab.dataset.tab, initial);
+if (hashLot && sheet === 'city') locate(initial);
 if (+params.get('z') > 1) {
   const coords = (params.get('at') || '').split(',').map(Number);
   const valid = coords.length === 2 && coords.every(n => n >= 0 && n <= 1);
-  fit(+params.get('z'), valid ? coords : (sheet === 'courtyards' ? [.5,.5] : lotCenter()));
+  fit(+params.get('z'), valid ? coords : (['courtyards','market'].includes(sheet) ? [.5,.5] : lotCenter()));
 }

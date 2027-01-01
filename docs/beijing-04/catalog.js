@@ -129,17 +129,14 @@ const buildings = [
   },
   {
     id: "10",
-    name: "宣武铁器铺",
-    theme: "前场开炉",
+    name: "宣武珠宝行",
+    theme: "补稿 · 两种门面",
     group: "商铺",
-    prior: "首轮 02",
-    oldTool: "Google Flow",
-    size: [1672, 941],
-    corrected: false,
-    focus: "撤掉旧稿的前墙和围栏，磨石、柜铺和右侧火炉都能从街面看到。炭火为冷铁添了一处暖色。",
-    review: "炉棚往街面探出，磨刀石退在另一侧。敞开的石坪将打铁、展示和进店三处串在一起。",
-    reserved: false,
-    crops: [["磨石与铁架", 19, 145, 104, 116], ["打铁炉棚", 335, 120, 170, 135]],
+    labels: {old:"A 案", new:"B 案"},
+    size: [1774, 887],
+    focus: "西铺与东院合为一家。A 在花墙后设验宝轩，B 用显宝亭和敞开的金工作坊展示手艺。",
+    review: "两案都在选稿中。规划图的 10 号地块另有两张 Google Flow 同词稿，可按屋顶、东院和柜面并排细看。",
+    crops: [["翠瓦宝楼与金匾", 1, 2, 349, 191, "old"], ["金工作坊", 320, 84, 217, 184, "new"]],
   },
   {
     id: "12",
@@ -300,9 +297,13 @@ function previousArt(b) {
 }
 const buildingPages = buildings.map(b => ({
   ...b,
-  art:{old:previousArt(b), new:newArt(b)},
-  details:b.crops.map(c => crop(c)),
-  verdict:'Antigravity 建议选新稿 · '+(b.reserved ? '有保留意见' : '无保留意见')
+  labels:b.labels || {old:'旧稿',new:'新稿'},
+  art:b.id === '10' ? {
+    old:{folder:'../beijing-plan',file:'jewel-a.png',size:b.size,stamp:'A 案 · OpenAI ImageGen'},
+    new:{folder:'../beijing-plan',file:'jewel-b.png',size:b.size,stamp:'B 案 · OpenAI ImageGen'}
+  } : {old:previousArt(b), new:newArt(b)},
+  details:b.crops.map(c => crop(c,c[5])),
+  verdict:b.id === '10' ? '宣武珠宝行 · 两案四稿待选' : 'Antigravity 建议选新稿 · '+(b.reserved ? '有保留意见' : '无保留意见')
 }));
 const mansion = buildingPages[0];
 const flow = {

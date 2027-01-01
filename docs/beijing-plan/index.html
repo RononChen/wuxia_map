@@ -5,26 +5,28 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f5f0">
   <title>万历北京 · 城市规划图</title>
-  <meta name="description" content="从海子走到前三门。点选 26 栋建筑，查看原画、院落尺寸、街巷水系和 12 张游戏机位图。">
+  <meta name="description" content="六张图看万历北京的街巷水系与大集市。点选 26 栋建筑，放大比较宣武珠宝行四张候选原画。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="万历北京 · 内外城与护城河">
-  <meta property="og:description" content="在地图上点选七座府宅、锦衣卫衙门、民居和十七间铺作，查看各栋原画与占地。">
-  <meta property="og:image" content="https://rononchen.github.io/wuxia_map/beijing-plan/maps/share.jpg">
+  <meta property="og:description" content="10 号宣武珠宝行四稿待选。切换整栋、主楼屋顶、东院接檐和临街柜面，查看两案四稿。">
+  <meta property="og:image" content="https://rononchen.github.io/wuxia_map/beijing-plan/maps/share.jpg?v=10-4">
   <meta property="og:url" content="https://rononchen.github.io/wuxia_map/beijing-plan/">
   <link rel="icon" href="../seal.svg">
   <link rel="stylesheet" href="../style.css?v=6">
-  <link rel="stylesheet" href="plan.css">
-  <script defer src="catalog.js"></script>
-  <script defer src="plan.js"></script>
+  <link rel="stylesheet" href="plan.css?v=10-4">
+  <link rel="stylesheet" href="review.css?v=10-4">
+  <script defer src="catalog.js?v=10-4"></script>
+  <script defer src="review.js?v=10-4"></script>
+  <script defer src="plan.js?v=10-4"></script>
 </head>
 <body>
 <header id="top">
   <div class="wrap mast">
     <div class="brand"><img alt="" src="../seal.svg" width="38" height="38"><h1>万历北京</h1><span>城市规划图</span></div>
     <div class="utilities">
-      <a class="book" href="downloads/beijing-plan.pdf" target="_blank" rel="noopener" title="PDF · 8 页 · 27 MB">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 8 5 5 5-5M4 16v5h16v-5"/></svg>八页图册
+      <a class="book" href="downloads/beijing-plan.pdf?v=10-4" target="_blank" rel="noopener" title="PDF · 11 页 · 42.5 MB">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 8 5 5 5-5M4 16v5h16v-5"/></svg>十一页图册
       </a>
       <button id="share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M7 10l-3 3a5 5 0 0 0 7 7l3-3m-7 0L17 7"/></svg><span aria-live="polite">复制链接</span></button>
     </div>
@@ -37,13 +39,14 @@
     <a href="../beijing-04/">第四轮 <small>20 栋</small></a>
     <a href="../beijing-05/">第五轮 <small>同题 6 栋</small></a>
     <a href="./" aria-current="page">规划图 <small>26 栋</small></a>
-    <div class="jump"><a href="#walk">游戏机位</a><a href="#notes">设计说明</a></div>
+    <div class="jump"><a href="#walk">上轮机位</a><a href="#notes">设计说明</a></div>
   </nav>
   <div class="heading">
     <h2>内外城与护城河</h2>
     <span>规划提案　/　344 × 300 米</span>
+    <a id="j-jump" href="#jewels">珠宝行四稿 ↓</a>
   </div>
-  <noscript>启用 JavaScript 可点选建筑。也可直接打开<a href="maps/city.png">总平面原图</a>或<a href="downloads/beijing-plan.pdf">八页图册</a>。</noscript>
+  <noscript>启用 JavaScript 可点选建筑。也可直接打开<a href="maps/city.png?v=10-4">总平面原图</a>或<a href="downloads/beijing-plan.pdf?v=10-4">十一页图册</a>。</noscript>
   <div class="desk">
     <section aria-label="互动地图" class="atlas">
       <div class="tools">
@@ -53,15 +56,16 @@
           <button data-tab="terrain">等高与水系</button>
           <button data-tab="streets">街巷与望宫</button>
           <button data-tab="courtyards">四院放大</button>
+          <button data-tab="market">市井放大</button>
         </div>
         <div class="zoom">
           <button id="less" aria-label="缩小地图">−</button><button id="fit">全图</button><button id="more" aria-label="放大地图">＋</button>
-          <a id="orig" href="maps/city.png" target="_blank" rel="noopener">原图 ↗</a>
+          <a id="orig" href="maps/city.png?v=10-4" target="_blank" rel="noopener">原图 ↗</a>
         </div>
       </div>
       <div id="view" tabindex="0" aria-label="放大地图后可拖动或用方向键平移">
         <div id="paper">
-          <img id="map" src="maps/city.webp" alt="北京城总平面" fetchpriority="high" draggable="false">
+          <img id="map" src="maps/city.webp?v=10-4" alt="北京城总平面" fetchpriority="high" draggable="false">
           <div id="pins"></div>
         </div>
       </div>
@@ -75,20 +79,27 @@
       <a id="art" target="_blank" rel="noopener">
         <img id="thumb" alt=""><span>原画 ↗</span>
       </a>
-      <div class="byline">提示词由 Antigravity 提供，原画由 OpenAI ImageGen 生成。</div>
+      <div id="proofs" role="group" aria-label="预览珠宝行原画" hidden></div>
+      <div id="credit" class="byline"></div>
       <p id="caption" aria-live="polite"></p>
       <dl id="data"></dl>
       <a id="pair" target="_blank" rel="noopener">查看该栋原画对比 ↗</a>
-      <p class="brief">用地包含院墙、门前台阶及附属空间。新尺寸由现状测量、泉州标尺和原画推算，放样时还需复核。</p>
+      <p id="brief" class="brief"></p>
     </aside>
   </div>
+  <section id="jewels" aria-label="宣武珠宝行四稿对照"></section>
   <section id="walk" class="part">
-    <h2>站在城里看</h2>
-    <p>沿御道望宫，再到铺面和桥头看人物比例。12 张原帧取自 UE 5.8.2 临时体块，使用 14.5° 固定镜头。此轮只看构图，未验证碰撞和连续行走。</p>
+    <h2>站在城里看 · 上轮机位</h2>
+    <p>12 张画面取自街景调整前的 UE 5.8.2 临时体块，可参考人物比例和 14.5° 镜头构图。画面尚未包含珠宝行、大集市、彩坊与新胡同。</p>
     <div id="frames"></div>
   </section>
   <section id="notes" class="part">
     <h2>设计说明</h2>
+    <details><summary>宣武珠宝行与正阳门大集市</summary>
+<p><a href="#jewels">10 号宣武珠宝行</a>在夏言旧宅以南，西铺和东院合占 32 × 15 米，朝南开门。总规暂按 A 案预排，主楼脊高 7.45 米，东院验宝轩脊高 4.31 米。B 案用临街显宝亭和金工作坊展示手艺。两张 Flow 稿沿用 A 案原词与两张参考图。四稿待选，定稿后再核门位与檐口。</p>
+<p>正阳桥南口留出 8 米直街，六必居东南布置 23 座布棚与 66 处货案、地摊、推车、茶桌和挑担。沿酱园前巷进茶棚横巷，绕花市横巷到车行巷，再沿京仓外巷去南塘。最高棚顶离地 2.58 米。</p>
+<p>宣武桥北的货摊接说书坪，崇文桥北的点心摊接杂耍坪。城根新设物最高 2.45 米。御道南口、北坊书市口、崇文东市和宣南市口各置一座双柱木坊，梁下净高依次为 5.10、4.61、4.80、4.50 米。点「市井放大」看棚位和院落细部。</p>
+    </details>
     <details><summary>为什么把水留在店铺南侧</summary>
 <p>镜头在人身南侧，朝北看。给一排店腾视线，优先让它的南侧保持开敞。沿城北再开一条河，可以框住城界，却让不开街南的屋檐。现在从海子走到北坊，再过前三门河，水的作用各不相同。</p>
 <ul>
@@ -109,7 +120,7 @@
 <tbody><tr>
 <td>A 西城与宫前西侧</td>
 <td>26 徐阶府靠海子，05 夏言旧宅偏西，04 严嵩旧邸靠宣武门内</td>
-<td>11 字画楼背水，08 民居向东南退，10 铁器铺临城根。02 锦衣卫放在御道西侧</td>
+<td>11 字画楼背水，08 民居向东南退，10 宣武珠宝行临城根。02 锦衣卫放在御道西侧</td>
 </tr>
 <tr>
 <td>B 北坊和东内城</td>
@@ -119,7 +130,7 @@
 <tr>
 <td>C 宣南与前门外西</td>
 <td>01 张居正府由影壁、双松仪门到北园</td>
-<td>23 杂货、24 当铺、25 药材在宣南，09 六必居临粮食店街</td>
+<td>23 杂货、24 当铺、25 药材在宣南，09 六必居临粮食店街，向东接正阳门大集市</td>
 </tr>
 <tr>
 <td>D 崇文门内外</td>
@@ -131,16 +142,17 @@
 <p><strong>紫禁城只可远观。</strong> 四个望宫点为 (156, 92)、(189, 92)、(156, 140)、(189, 140)。宫墙外设临水低墙，筒子河不设入宫桥，传送节点均在禁界外。正殿上下檐和屋脊用远景比例压缩，主脊取图面 Z+4.42 米，宫城的屋顶不计入地表等高线。正式接入时沿禁区多边形核对实体阻挡，平面中已截断所有公共入口。</p>
     </details>
     <details><summary>尺寸、地形与视线核对</summary>
-<p>本轮采用 26 张 ImageGen 原画，保留原画与现状组件对应关系。没有成套的新模型绝对尺寸或测绘 CAD。用现有瓦面、柱网说明与泉州标尺校准。北京基准来自 2026 年 12 月 30 日的 4,634 个对象调查。泉州五家主体屋面宽、深中位数分别为 12.656 和 6.288 米，市舶司台基 23 × 24 米，正堂屋面 15.056 × 7.72 米。先定主檐，另算附屋、跨院、侧门与前场。张府现有正堂 16.5 × 8.1 米，本稿用地 32 × 40 米，二者不能相互替代。</p>
-<p><a href="downloads/buildings.csv">26 栋占地与标高</a>合计 11,626 平方米。图内坐标以西北角为原点，X 东、Y 南、Z 上，单位米。分区字母用来定位，处置字母用来说明今后的改动。</p>
+<p>25 栋沿用上轮原画，10 号另有四张候选图。没有成套的新模型绝对尺寸或测绘 CAD。用现有瓦面、柱网说明与泉州标尺校准。北京基准来自 2026 年 12 月 30 日的 4,634 个对象调查。泉州五家主体屋面宽、深中位数分别为 12.656 和 6.288 米，市舶司台基 23 × 24 米，正堂屋面 15.056 × 7.72 米。先定主檐，另算附屋、跨院、侧门与前场。张府现有正堂 16.5 × 8.1 米，本稿用地 32 × 40 米，二者不能相互替代。</p>
+<p><a href="downloads/buildings.csv?v=10-4">26 栋占地与标高</a>合计 11,902 平方米。图内坐标以西北角为原点，X 东、Y 南、Z 上，单位米。分区字母用来定位，处置字母用来说明今后的改动。</p>
 <ul>
 <li><strong>处置 A，改占地或体量</strong>。01–11、13、15–19、21–26，共 23 栋。部分正堂保留旧尺寸，院墙、侧厢或屋面层次重排。</li>
 <li><strong>处置 B，保留主屋尺度</strong>。12、14、20，共 3 栋。新址按总图定位，主屋以现有檐宽、进深为准，外立面按 R14 标准另做。</li>
 <li><strong>处置 C，保留</strong>。不改正式角色比例、镜头参数、四处望宫和四对双向传送功能，以及已认可的共享材质。站点随新图定位。浅色里院、菜畦与矮棚为配景，未另算作主建筑原画。</li>
 </ul>
 <p>地表向东南缓降，街巷节点的基准高程约 +0.15 至 +1.17 米。岸边单独收坡，设计常水面 ±0.00，水底最深 −1.60 米，私园池底最深 −0.80 米。等高线按 0.25 米格网提取，陆地每 0.20 米、水下每 0.50 米一条。<a href="downloads/terrain.csv">一米高程点表</a>首行是 X、首列是 Y，包含水底。桥面、建筑和屋面单独建层。拟建桥面保留上拱余量，端部需在桥头与街面接顺。标高仅用于游戏放样。</p>
-<p><a href="downloads/checks.json">平面核对</a>记录 227 个连通节点，26 处门前全部接通，路带全宽与桥外水面、禁界无相交面积。采用相机在脚点以南 30.897 米、上方 10.329 米的实测关系，每隔 0.125 米沿东西向采样。16 段街面分别测胸口、头部、脚部及南偏 1 米后的胸口，另在每个门外 1.3 米检查宽 1 米的区域。简化建构筑物断面均未见负余量，最紧处在宣南三铺，脚部净余量约 0.28 米。沿路走动、透视植物、临时摊位和门楼内部未纳入这些数值。</p>
-<p><a href="#walk">12 张机位图</a>来自 UE 5.8.2 的北京城关卡。临时体块在同一 Play 世界整体抬高 40 米，以隔开原场景，人物和相机同高偏移，图上标高不含这个偏移。验证了角色、门面和宫墙的相对构图。取景固定，水面以简化色面表示，临时体块无碰撞。不能据此认定持续行走、桥面过渡或禁区实体阻挡已经通过。</p>
+<p><a href="downloads/checks.json?v=10-4">平面核对</a>记录 261 个连通节点，26 处正门、4 个望点和 8 个传送端点均接入步行网。98 条道路按全宽检查，桥外落水和越禁界面积均为零。沿路心每隔不超过 0.125 米采样，另查 38 个摊棚停步位、4 座牌坊与桥南入口。</p>
+<p>门前预检采用南门外 1.3 米处的 1 米宽横带。按 A 案规划体量，珠宝行脚、胸、头余量分别为 +1.58、+2.05、+2.39 米。药桥南端原有遮挡风险仍在，街面简算脚、胸分别约为 −0.59、−0.20 米，向北 3 米后恢复正余量。实际桥面高程、动态遮挡和碰撞需在游戏中复核。</p>
+<p><a href="#walk">12 张机位图</a>来自街景调整前的 UE 5.8.2 北京城关卡。临时体块在同一 Play 世界整体抬高 40 米，以隔开原场景，人物和相机同高偏移，图上标高不含这个偏移。验证了角色、门面和宫墙的相对构图。取景固定，水面以简化色面表示，临时体块无碰撞。不能据此认定持续行走、桥面过渡或禁区实体阻挡已经通过。</p>
     </details>
     <details><summary>历史依据与游戏取舍</summary>
 <p>内城南侧沿前三门设河，外城另有城濠。以明城的内外水系作为方位依据，宽度和街坊距离按游戏镜头缩放。北坊渠、南塘轮廓、两处私池及桥位都是本次设计。<a target="_blank" rel="noopener noreferrer" href="https://swj.beijing.gov.cn/bmxx/shms/swhxc/202311/t20231101_3292289.html">北京市水务局</a> · <a target="_blank" rel="noopener noreferrer" href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/zxzt/mcbhdjt/yjnr/202106/t20210624_2420557.html">北京市规自委的北京城河湖演变讲座</a></p>
@@ -151,11 +163,11 @@
   <section class="part files">
     <h2>图册与数据</h2>
     <div>
-      <a href="downloads/beijing-plan.pdf" download>八页图册 <small>PDF · 27 MB</small></a>
-      <a href="downloads/buildings.csv" download>26 栋占地与标高 <small>CSV</small></a>
+      <a href="downloads/beijing-plan.pdf?v=10-4" download>十一页图册 <small>PDF · 42.5 MB</small></a>
+      <a href="downloads/buildings.csv?v=10-4" download>26 栋占地与标高 <small>CSV</small></a>
       <a href="downloads/terrain.csv" download>一米高程表 <small>CSV</small></a>
-      <a href="downloads/checks.json" download>视线核对 <small>JSON</small></a>
-      <a href="downloads/plan.json" download>设计坐标 <small>JSON</small></a>
+      <a href="downloads/checks.json?v=10-4" download>视线核对 <small>JSON</small></a>
+      <a href="downloads/plan.json?v=10-4" download>设计坐标 <small>JSON</small></a>
     </div>
   </section>
   <footer><span>武侠地图　/　万历北京</span><a href="#top">回到地图 ↑</a></footer>

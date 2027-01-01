@@ -4,7 +4,11 @@
 
 ## [万历北京 · 交互式规划图](https://rononchen.github.io/wuxia_map/beijing-plan/)
 
-在总平面、无标注底图、等高与水系、街巷与望宫和四院放大图之间切换。点选院落可查占地、标高与对应原画，点击「复制链接」可分享当前图纸、选中建筑和视野。下方收录 12 张临时体块机位图、设计说明与[八页图册](https://rononchen.github.io/wuxia_map/beijing-plan/downloads/beijing-plan.pdf)。
+[10 号宣武珠宝行四稿对照](https://rononchen.github.io/wuxia_map/beijing-plan/?b=10#jewels)　·　[只看主楼屋顶](https://rononchen.github.io/wuxia_map/beijing-plan/?b=10&area=roof#jewels)
+
+点选地块看原画、占地与门前视线。总规暂按 A 案预排。可在侧栏切换 ImageGen A、B 和 Flow 01、02，也可在地图下方同看四张，切换屋顶、东院与柜面。复制四稿链接可保留当前取景。
+
+总平面、无标注底图、等高与水系、街巷与望宫、四院放大、市井放大共六张图。下方收录 12 张调整前的临时体块机位图、设计说明与[十一页图册](https://rononchen.github.io/wuxia_map/beijing-plan/downloads/beijing-plan.pdf)。
 
 ## 第五轮
 
@@ -14,7 +18,7 @@
 
 ## 第四轮
 
-七府一宅，十二间铺。Antigravity 提供方案与提示词并复查，OpenAI ImageGen 生成 20 张新稿。王锡爵府、徐阶府采用 Codex 补充校字指令后的稿件。徐阶府旧参考图的生成工具未核实。
+七府一宅，十二间铺。10 号更新为珠宝行 A、B 两案，另有两张同词稿可在规划图中查看。其余 19 栋沿用第四轮新旧对照。王锡爵府、徐阶府采用 Codex 补充校字指令后的稿件。徐阶府旧参考图的生成工具未核实。
 
 | 对照 | 看点 |
 | --- | --- |
@@ -22,7 +26,7 @@
 | [张居正府同题比稿](https://rononchen.github.io/wuxia_map/beijing-04/?view=flow) | 相同提示词和参考图下，比较 Google Flow 与 OpenAI ImageGen 的双松、正堂和门匾 |
 | [四组同行对比](https://rononchen.github.io/wuxia_map/beijing-04/?view=shops) | 茶铺与茶馆、染布与卖布、药堂与草药铺、两种街边外摆 |
 
-复查建议优先看 20 张新稿，其中 12 栋附有修改意见。原画供讨论，尚未定稿。
+复查意见仅对应当期原画。原画供讨论，尚未定稿。
 
 ## 第三轮
 
@@ -64,7 +68,7 @@ GitHub Pages 使用 `main` 分支的 `/docs` 目录。站点使用相对路径�
 
 - 各期目录下的 `catalog.js` 保存建筑编号、文字和局部取景位置。编号沿用原画编号，与浏览顺序独立。
 - `original/` 保留 JPEG 或 PNG 原图。第三轮的 `previous` 字段复用 `beijing-02` 中相同编号的旧图或新图，字画店的首轮选稿单独存放。
-- 第四轮复用第二轮的 13 张选稿，另收录 7 张旧图、20 张新稿及 1 张同题稿。原画文件名与署名由 `catalog.js` 指定，局部取景使用 544 × 306 的缩略图坐标。
+- 第四轮复用第二轮的 13 张选稿，另收录 6 张旧图、19 张新稿及 1 张同题稿。10 号补稿复用规划图的 A、B 两张原画。原画文件名与署名由 `catalog.js` 指定，局部取景使用 544 × 306 的缩略图坐标。
 - `preview/` 为宽度不超过 1440 像素的 WebP，`thumb/` 为图录缩略图。锦衣卫新稿沿用 768 × 1376 的原始竖幅。
 
-后续对照册按期放在独立目录，保留原有分享地址。规划图复用第四、第五轮的原画，图纸和公开数据放在 `beijing-plan/` 下。本地工程路径与内部复核记录不发布。
+后续对照册按期放在独立目录，保留原有分享地址。规划图复用第四、第五轮的 25 栋原画，单独收录珠宝行四稿，图纸和公开数据放在 `beijing-plan/` 下。本地工程路径与内部复核记录不发布。
