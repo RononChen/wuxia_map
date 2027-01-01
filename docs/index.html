@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="从双松中庭到街边茶棚，翻看万历北京 18 栋建筑的两轮游戏原画。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="万历北京 · 建筑原画对照册">
+  <meta property="og:description" content="六座府邸、一座衙门、十一间商铺。并排看两轮原画，放大看匾额与庭院。">
+  <meta property="og:image" content="https://rononchen.github.io/wuxia_map/beijing-02/original/03-new.jpg">
+  <link rel="icon" href="./seal.svg">
+  <link rel="stylesheet" href="./style.css">
+  <title>万历北京 · 建筑原画对照册</title>
+  <script defer src="./beijing-02/catalog.js"></script>
+  <script defer src="./gallery.js"></script>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="link-symbol" viewBox="0 0 24 24"><path d="M10.5 6.5 13 4a5 5 0 1 1 7 7l-2.5 2.5m-4 4L11 20a5 5 0 1 1-7-7l2.5-2.5M8 16l8-8"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="split" viewBox="0 0 24 24"><path d="M2 5h8v14H2zM14 5h8v14h-8z"/></symbol>
+    <symbol id="slider" viewBox="0 0 24 24"><path d="M9 5H2v14h7m6 0h7V5h-7m-3-3v20M7 10l-2 2 2 2m10-4 2 2-2 2"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header id="top">
+    <div class="wrap mast">
+      <div class="brand"><img alt="" src="./seal.svg" width="38" height="38"><h1>万历北京</h1><span>建筑原画对照册</span></div>
+      <div class="utilities">
+        <button id="show-index" aria-label="查看图录"><svg><use href="#grid"/></svg>图录</button>
+        <button id="copy" aria-label="复制当前对照链接"><svg><use href="#link-symbol"/></svg><span>复制链接</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>请启用 JavaScript 查看两轮原画，或直接打开下方原图。</noscript>
+    <section aria-label="建筑对照" id="viewer" tabindex="-1">
+      <div class="toolbar">
+        <div id="current" aria-live="polite" aria-atomic="true">
+          <h2 id="building">张居正府</h2><span id="theme">双松中庭</span>
+        </div>
+        <div id="views" class="switch" role="group" aria-label="对照方式">
+          <button data-mode="pair" aria-pressed="true"><svg><use href="#split"/></svg>并排</button>
+          <button data-mode="slide" aria-pressed="false"><svg><use href="#slider"/></svg>滑动</button>
+          <button data-mode="old" aria-pressed="false">首轮</button>
+          <button data-mode="new" aria-pressed="false">二轮</button>
+        </div>
+        <div class="pager">
+          <button id="back" aria-label="上一栋" title="上一栋"><svg><use href="#prev"/></svg></button>
+          <span><b id="position">01</b> / <span id="count">18</span></span>
+          <button id="ahead" aria-label="下一栋" title="下一栋"><svg><use href="#next"/></svg></button>
+        </div>
+      </div>
+      <div id="plates" data-mode="pair">
+        <a class="plate old" href="./beijing-02/original/01-old.jpg" target="_blank" rel="noopener" data-edition="old">
+          <img src="./beijing-02/preview/01-old.webp" width="1440" height="810" alt="张居正府首轮原画">
+          <span class="stamp">首轮</span><svg class="enlarge"><use href="#expand"/></svg>
+        </a>
+        <a class="plate new" href="./beijing-02/original/01-new.jpg" target="_blank" rel="noopener" data-edition="new">
+          <img src="./beijing-02/preview/01-new.webp" width="1440" height="810" alt="张居正府二轮原画">
+          <span class="stamp">二轮</span><svg class="enlarge"><use href="#expand"/></svg>
+        </a>
+        <div class="divider">
+          <span aria-hidden="true"><svg><use href="#prev"/></svg><svg><use href="#next"/></svg></span>
+          <input id="range" type="range" min="0" max="100" value="50" aria-label="左右移动对照线">
+        </div>
+        <button id="open-slide" aria-label="放大查看两轮原画"><svg><use href="#expand"/></svg></button>
+      </div>
+      <div class="caption">
+        <p><span>看点</span><span id="focus"></span></p>
+        <button id="inspect" aria-expanded="false" aria-controls="details">局部与评语<svg><use href="#down"/></svg></button>
+      </div>
+      <div id="details" hidden>
+        <div id="crops"></div>
+        <div class="comments"><h3 id="pick"></h3><p id="review"></p></div>
+      </div>
+    </section>
+    <section id="index" aria-labelledby="catalog-title" tabindex="-1">
+      <div class="index-row">
+        <h2 id="catalog-title">建筑图录</h2>
+        <div id="filters" role="group" aria-label="按类别筛选"></div>
+      </div>
+      <div id="list"></div>
+    </section>
+    <footer><span>武侠地图 &ensp;/&ensp; 万历北京</span><span>游戏概念原画 · AI 辅助创作</span></footer>
+  </main>
+  <dialog id="lightbox" aria-labelledby="zoom-title">
+    <div class="light-tools">
+      <h2 id="zoom-title"></h2>
+      <div class="switch" role="group" aria-label="放大图版本">
+        <button data-zoom="old">首轮</button><button data-zoom="new">二轮</button>
+      </div>
+      <button id="size" aria-label="切换放大倍数" title="切换放大倍数"><svg><use href="#zoom"/></svg><span>1×</span></button>
+      <a id="original" target="_blank" rel="noopener">打开原图</a>
+      <button id="exit" aria-label="关闭放大图" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="viewport"><div id="canvas"><img alt="" id="full"></div></div>
+  </dialog>
+  <dialog id="fallback"><label for="address">复制此页链接</label><input readonly id="address"><form method="dialog"><button>关闭</button></form></dialog>
+  <div id="message" role="status" aria-live="polite"></div>
+</body>
+</html>
