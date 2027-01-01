@@ -1,0 +1,52 @@
+.credits{display:flex;align-items:center;flex-wrap:wrap}
+.credits{color:var(--sub);font-size:.86rem;gap:.2rem 1.65rem;padding-bottom:1.2rem}
+.credits b{margin-left:.2rem;font-weight:600;color:var(--jade)}
+/* Reserve a line for attribution so the ridge remains unobstructed. */
+.plate{aspect-ratio:auto;padding-top:30px}
+.plate img{height:auto;aspect-ratio:16/9}
+.stamp{top:6px;left:10px;font-size:.82rem;letter-spacing:.02em}
+.enlarge{top:4px;right:8px}
+.comments p{white-space:pre-line}
+#crops{grid-template-columns:1fr 1fr;align-items:end}
+#crops span{margin-inline:auto}
+#crops button{white-space:normal;text-align:center}
+#list{grid-template-columns:repeat(3,1fr)}
+.colophon{padding-bottom:1.35rem;color:var(--sub);font-size:.88rem}
+.pager[hidden]{display:none}
+@media(max-width:1100px){
+  #list{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:950px){
+  #list{grid-template-columns:repeat(3,1fr)}
+  .credits{gap:.2rem 1.2rem}
+}
+@media(max-width:740px){
+  .issues{flex-wrap:wrap;justify-content:space-between;gap:0}
+  .issues a{min-height:42px}
+  #crops{grid-template-columns:1fr 1fr}
+}
+@media(max-width:550px){
+  #list{grid-template-columns:repeat(2,1fr)}
+  .plate{padding-top:25px}
+  .stamp{left:7px;font-size:.71rem}
+  .enlarge{top:2px;right:4px;width:24px;height:24px}
+  #plates[data-mode="slide"] .stamp{max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .credits{display:grid;font-size:.8rem}
+  .credits b{float:right;margin-left:1rem}
+  .light-tools h2{font-size:.92rem}
+  #views button{padding-inline:4px;font-size:.85rem}
+  #crops button{font-size:.87rem}
+}
+
+/* Both editions are vertical for the four courtyards. */
+#plates.portrait[data-mode="pair"]{grid-template-columns:1fr 1fr}
+#plates.portrait:not([data-mode="pair"]){width:min(100%,540px,50vh)}
+#plates.portrait[data-mode] .plate{height:min(81vw,73vh,870px);aspect-ratio:auto}
+#plates.portrait:not([data-mode="pair"]) .plate{height:min(162vw,78vh,940px)}
+#plates.portrait .plate img{height:100%;aspect-ratio:auto}
+#list img{object-fit:contain}
+@media(max-width:650px){
+  .issues small,.portrait .enlarge{display:none}
+  .portrait .stamp{font-size:.7rem;white-space:nowrap}
+  .switch button{font-size:.8rem;padding-inline:4px}
+}

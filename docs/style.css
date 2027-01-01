@@ -190,3 +190,7 @@ dialog::backdrop{background:#101b1aca}
   .issues:has(.overview){column-gap:.75rem}
   .issues .overview svg{display:none}
 }
+
+/* Allow all four editions to wrap with the previous book's second navigation. */
+.issues{flex-wrap:wrap;row-gap:0}
+@media(max-width:760px){.issues small{display:none}.issues{column-gap:.9rem}}

@@ -1,6 +1,12 @@
 # 武侠地图 · 原画对照册
 
-[第四轮 · 二十栋建筑新旧对照](https://rononchen.github.io/wuxia_map/beijing-04/)　·　[第三轮 · 六栋建筑](https://rononchen.github.io/wuxia_map/beijing-03/)　·　[第二轮 · 十八栋建筑](https://rononchen.github.io/wuxia_map/)
+[第五轮 · 六栋同题比稿](https://rononchen.github.io/wuxia_map/beijing-05/)　·　[第四轮 · 二十栋建筑新旧对照](https://rononchen.github.io/wuxia_map/beijing-04/)　·　[第三轮 · 六栋建筑](https://rononchen.github.io/wuxia_map/beijing-03/)　·　[第二轮 · 十八栋建筑](https://rononchen.github.io/wuxia_map/)
+
+## 第五轮
+
+六栋沿用 Antigravity 的设计提示词与参考图，对照第三轮 Google Flow 选稿与 OpenAI ImageGen 同题稿。可并排、滑动、放大和查看同一处细节。锦衣卫的两幅竖图完整保留，ImageGen 门匾字序与提示有差异。
+
+[府邸巷字画店](https://rononchen.github.io/wuxia_map/beijing-05/#b11)　·　[锦衣卫衙门](https://rononchen.github.io/wuxia_map/beijing-05/#b02)　·　[北坊定制轿作](https://rononchen.github.io/wuxia_map/beijing-05/#b18)　·　[北坊酒铺](https://rononchen.github.io/wuxia_map/beijing-05/#b17)　·　[北坊丝绸店](https://rononchen.github.io/wuxia_map/beijing-05/#b15)　·　[北坊书籍店](https://rononchen.github.io/wuxia_map/beijing-05/#b13)
 
 ## 第四轮
 
