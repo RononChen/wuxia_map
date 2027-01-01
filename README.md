@@ -1,10 +1,22 @@
 # 武侠地图 · 原画对照册
 
-[第三轮 · 六栋建筑新旧对照](https://rononchen.github.io/wuxia_map/beijing-03/)　·　[总览长图](https://rononchen.github.io/wuxia_map/beijing-03/overview.jpg)　·　[第二轮 · 十八栋建筑](https://rononchen.github.io/wuxia_map/)
+[第四轮 · 二十栋建筑新旧对照](https://rononchen.github.io/wuxia_map/beijing-04/)　·　[第三轮 · 六栋建筑](https://rononchen.github.io/wuxia_map/beijing-03/)　·　[第二轮 · 十八栋建筑](https://rononchen.github.io/wuxia_map/)
+
+## 第四轮
+
+七府一宅，十二间铺。Antigravity 提供方案与提示词并复查，OpenAI ImageGen 生成 20 张新稿。王锡爵府、徐阶府采用 Codex 补充校字指令后的稿件。徐阶府旧参考图的生成工具未核实。
+
+| 对照 | 看点 |
+| --- | --- |
+| [逐栋看新旧稿](https://rononchen.github.io/wuxia_map/beijing-04/) | 按府邸、民居和商铺筛选，可展开看局部和复查意见 |
+| [张居正府同题比稿](https://rononchen.github.io/wuxia_map/beijing-04/?view=flow) | 相同提示词和参考图下，比较 Google Flow 与 OpenAI ImageGen 的双松、正堂和门匾 |
+| [四组同行对比](https://rononchen.github.io/wuxia_map/beijing-04/?view=shops) | 茶铺与茶馆、染布与卖布、药堂与草药铺、两种街边外摆 |
+
+复查建议优先看 20 张新稿，其中 12 栋附有修改意见。原画供讨论，尚未定稿。
 
 ## 第三轮
 
-对照六栋建筑的上轮选稿和第三轮新稿。字画店和锦衣卫以首轮选稿为基准，另外四栋以二轮稿为基准。原画用于讨论，各图的比例和俯角有所不同。
+对照六栋建筑的上轮选稿和第三轮新稿，也可查看[六栋总览长图](https://rononchen.github.io/wuxia_map/beijing-03/overview.jpg)。字画店和锦衣卫以首轮选稿为基准，另外四栋以二轮稿为基准。原画用于讨论，各图的比例和俯角有所不同。
 
 | 建筑 | 看点 |
 | --- | --- |
@@ -41,7 +53,8 @@
 GitHub Pages 使用 `main` 分支的 `/docs` 目录。站点使用相对路径，无需构建、外部字体或第三方脚本。本地预览可在仓库根目录运行 `python3 -m http.server --directory docs --bind 127.0.0.1 8000`。
 
 - 各期目录下的 `catalog.js` 保存建筑编号、文字和局部取景位置。编号沿用原画编号，与浏览顺序独立。
-- `original/` 保留 JPEG 原图。第三轮的 `previous` 字段复用 `beijing-02` 中相同编号的旧图或新图，字画店的首轮选稿单独存放。
+- `original/` 保留 JPEG 或 PNG 原图。第三轮的 `previous` 字段复用 `beijing-02` 中相同编号的旧图或新图，字画店的首轮选稿单独存放。
+- 第四轮复用第二轮的 13 张选稿，另收录 7 张旧图、20 张新稿及 1 张同题稿。原画文件名与署名由 `catalog.js` 指定，局部取景使用 544 × 306 的缩略图坐标。
 - `preview/` 为宽度不超过 1440 像素的 WebP，`thumb/` 为图录缩略图。锦衣卫新稿沿用 768 × 1376 的原始竖幅。
 
 后续对照册按期放在独立目录，保留原有分享地址。发布内容只包含对照图、公开图注与页面文件。

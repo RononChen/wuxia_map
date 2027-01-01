@@ -182,3 +182,11 @@ dialog::backdrop{background:#101b1aca}
 }
 
 #list a[hidden]{display:none}
+@media(max-width:600px){
+  .issues{flex-wrap:wrap;column-gap:1rem;row-gap:0}
+  .issues:has(.overview) small{display:none}
+}
+@media(max-width:375px){
+  .issues:has(.overview){column-gap:.75rem}
+  .issues .overview svg{display:none}
+}
