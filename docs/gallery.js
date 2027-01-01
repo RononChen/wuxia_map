@@ -1,14 +1,24 @@
 'use strict';
 const byId = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
-const editions = {old: '首轮', new: '二轮'};
+const albumDir = document.body.dataset.album || './beijing-02';
+const editions = Object.fromEntries(all('[data-zoom]').map(b => [b.dataset.zoom, b.textContent]));
+const bookTitle = document.title;
 const variants = ['pair','slide','old','new'];
-const imagePath = (id,edition,original=false) =>
-  './beijing-02/' + (original ? 'original/' : 'preview/') + id + '-' + edition + (original ? '.jpg' : '.webp');
+function imagePath(item, edition, original=false) {
+  const previous = edition === 'old' && item.previous;
+  const folder = previous ? '../beijing-02' : albumDir;
+  return folder + (original ? '/original/' : '/preview/') +
+    item.id + '-' + (previous || edition) + (original ? '.jpg' : '.webp');
+}
 const number = i => String(i).padStart(2,'0');
 const plates = byId('plates'), lens = byId('lightbox'), viewport = byId('viewport');
 let index = 0, filter = '全部', shown = 'new', scale = 1, timer;
 const current = () => album[index];
+function imageRatio(key) {
+  const size = key === 'new' && current().size;
+  return size ? size[0]/size[1] : 16/9;
+}
 const catalogLinks = new Map();
 
 function message(contents) {
@@ -18,7 +28,7 @@ function message(contents) {
 }
 
 function catalog() {
-  byId('count').textContent = album.length;
+  byId('count').textContent = number(album.length);
   for (const group of ['全部', ...new Set(album.map(item => item.group))]) {
     const button = document.createElement('button');
     const count = document.createElement('small');
@@ -32,7 +42,7 @@ function catalog() {
     const link = document.createElement('a');
     const thumb = new Image(544,306);
     const label = document.createElement('span');
-    thumb.alt = ''; thumb.loading = 'lazy'; thumb.src = './beijing-02/thumb/' + item.id + '.webp';
+    thumb.alt = ''; thumb.loading = 'lazy'; thumb.src = albumDir + '/thumb/' + item.id + '.webp';
     label.textContent = item.name;
     link.href = '#b' + item.id;
     link.append(thumb,label);
@@ -65,12 +75,12 @@ function localDetails(open) {
   byId('crops').replaceChildren();
   if (!open) return;
   const item = current();
-  byId('pick').textContent = '选稿建议 · ' + (item.pick === 'new' ? '采用二轮' : '保留首轮');
+  byId('pick').textContent = '选稿建议 · ' + (item.pick === 'new' ? '采用' : '保留') + editions[item.pick];
   byId('review').textContent = item.review;
   for (const [title,aspect,width,left,top] of item.details) {
     const button = document.createElement('button'), frame = document.createElement('span');
     const img = new Image();
-    img.alt = ''; img.src = imagePath(item.id,'new',true);
+    img.alt = ''; img.src = imagePath(item,'new',true);
     frame.style.aspectRatio = aspect;
     Object.assign(img.style,{width:width+'%',left:left+'%',top:top+'%'});
     frame.append(img);
@@ -82,7 +92,8 @@ function localDetails(open) {
 function paint(i, mode) {
   index = i;
   const item = current();
-  document.title = item.name + ' · 万历北京建筑原画对照册';
+  document.title = item.name + ' · ' + bookTitle;
+  plates.classList.toggle('portrait',imageRatio('new') < 1);
   byId('building').textContent = item.name;
   byId('theme').textContent = item.theme;
   byId('position').textContent = number(i+1);
@@ -90,8 +101,9 @@ function paint(i, mode) {
   for (const a of all('.plate')) {
     const key = a.dataset.edition;
     const img = a.querySelector('img');
-    a.href = imagePath(item.id,key,true);
-    img.src = imagePath(item.id,key);
+    a.href = imagePath(item,key,true);
+    img.src = imagePath(item,key);
+    if (item.round) a.querySelector('.stamp').textContent = key === 'old' ? '旧稿 · ' + item.round : '新稿 · 第三轮';
     img.alt = item.name + ' · ' + editions[key] + '原画';
     a.title = '放大查看' + editions[key];
   }
@@ -127,26 +139,29 @@ function moveTo(i,returnTop=false) {
 function zoomSize(fx=0.5,fy=0.5) {
   const w = viewport.clientWidth, h = viewport.clientHeight;
   if (!w || !h) return;
-  const base = Math.min(w,h * 16 / 9);
+  const ratio = imageRatio(shown);
+  const base = Math.min(w,h * ratio);
   const width = Math.round(base*scale);
-  byId('full').style.width = width+'px';
-  byId('full').style.height = Math.round(width*9/16)+'px';
-  byId('canvas').style.width = width+'px';
-  byId('canvas').style.height = Math.round(width*9/16)+'px';
+  for (const id of ['full','canvas']) {
+    byId(id).style.width = width+'px';
+    byId(id).style.height = Math.round(width/ratio)+'px';
+  }
   viewport.scrollLeft = fx*viewport.scrollWidth-w/2;
   viewport.scrollTop = fy*viewport.scrollHeight-h/2;
   viewport.style.cursor = scale === 1 ? 'zoom-in' : 'grab';
   byId('size').querySelector('span').textContent = scale+'×';
 }
 function changeEdition(key) {
+  const changedShape = imageRatio(shown) !== imageRatio(key);
   shown=key;
   const item=current();
   byId('zoom-title').textContent = item.name;
-  const src = imagePath(item.id,key,true), full = byId('full');
+  const src = imagePath(item,key,true), full = byId('full');
   full.alt = item.name + ' · ' + editions[key] + '原图';
   full.src = src;
   byId('original').href = src;
   for (const button of all('[data-zoom]')) button.setAttribute('aria-pressed',button.dataset.zoom===key);
+  if (lens.open && changedShape) zoomSize();
 }
 function openLight(key) {
   changeEdition(key);
