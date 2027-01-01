@@ -1,0 +1,128 @@
+/* Plan and gallery use the same masthead, paper, type and navigation. */
+.book,.jump,.heading,.tools,#tabs,.zoom,.picker,#data div,.files div{
+  display:flex;align-items:center
+}
+.book{gap:.4rem}
+.jump{margin-left:auto;gap:1.5rem;color:var(--jade)}
+.heading{gap:1rem;align-items:baseline;padding:1.35rem 0 1rem}
+.heading h2{font-size:clamp(1.7rem,2.55vw,2.55rem)}
+.heading span,#info,.byline,.brief,.part>p,.files small{font-size:.875rem;color:var(--sub)}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,25vw,400px);gap:clamp(20px,2vw,34px)}
+.tools,.picker{min-height:44px;justify-content:space-between;margin-bottom:.65rem;gap:.6rem}
+.tools{flex-wrap:wrap}
+#tabs{gap:.15rem}
+#tabs button{transition:none}
+#tabs button,.zoom button,#locate{font-size:.9rem;min-height:36px;border-radius:4px;padding:0 .7rem}
+#tabs button[aria-pressed=true],#locate{background:var(--jade);color:#fff}
+#tabs button[aria-pressed=false]:hover,.zoom button:not(:disabled):hover{background:#e6e9e1}
+.zoom{gap:1px;margin-left:auto}
+.zoom button{padding:0 .4rem;min-width:35px}
+.zoom #less,.zoom #more{font-size:1.18rem}
+.zoom button:disabled{color:#999e97;cursor:default}
+#orig{border-left:1px solid var(--line);padding-left:.85rem;margin-left:.3rem;font-size:.88rem}
+#view{
+  overflow:auto;position:relative;background:#e6e7de;outline:1px solid var(--line);
+  height:clamp(465px,70vh,1030px);height:clamp(465px,70svh,1030px);
+  scrollbar-width:thin;scrollbar-color:#97a49a #e6e7de;overflow-anchor:none
+}
+#view:focus-visible{outline:2px solid var(--jade)}
+#paper{position:relative;margin-inline:auto;user-select:none;-webkit-user-select:none}
+.enlarged #paper{cursor:grab}
+.enlarged #paper:active{cursor:grabbing}
+#map{width:100%;height:100%;pointer-events:none}
+#pins button{position:absolute;outline-offset:1px;border-radius:1px}
+#pins button[aria-pressed=true],#pins button:focus-visible{
+  outline:2px solid #b23421;box-shadow:0 0 0 4px #fffbe2cc;background:#d6472112;z-index:1
+}
+@media(hover:hover){#pins button:hover{outline:2px solid #9e3624;background:#f9cf6738;z-index:2}}
+#info{margin-top:.7rem}
+aside{min-width:0}
+#sel{
+  font-family:inherit;font-size:1.04rem;font-weight:600;color:var(--ink);
+  flex:1;min-width:0;border:1px solid #bec8bc;border-radius:4px;background:#fffefa;
+  padding:0 .5rem;height:38px
+}
+#locate{height:38px}
+#locate:hover{background:#356659}
+#art{position:relative;display:block;background:white;outline:1px solid var(--line);cursor:zoom-in}
+#thumb{width:100%;aspect-ratio:16/9;object-fit:contain}
+#art span{position:absolute;right:6px;bottom:6px;background:#ffffffeb;border-radius:3px;padding:2px 6px;font-size:.8rem}
+.byline,.brief{font-size:.8rem;margin-top:.6rem}
+#caption{font-size:1rem;line-height:1.65;margin:.85rem 0}
+#data{margin:0 0 .85rem;font-size:.9rem;font-variant-numeric:tabular-nums}
+#data div{border-top:1px solid var(--line);padding:.32rem 0;justify-content:space-between}
+#data div:last-child{border-bottom:1px solid var(--line)}
+dt{color:var(--sub)}
+dd{margin:0}
+#pair,details a{color:var(--accent);text-decoration:underline;text-underline-offset:.26em}
+.part{border-top:1px solid var(--line);margin-top:2.1rem;padding-top:1.7rem}
+.part h2{font-size:clamp(1.4rem,1.9vw,1.85rem);margin-bottom:.7rem}
+#frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem 1.1rem;margin-top:1.2rem}
+#frames img{width:100%;aspect-ratio:1500/1088;margin-bottom:.5rem;background:#e6e7de}
+#frames a:hover img{outline:2px solid var(--accent)}
+#frames small{display:block;color:var(--sub);font-variant-numeric:tabular-nums}
+details+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-size:1.04rem;font-weight:600;padding:.9rem 0;color:var(--jade)}
+details[open] summary,summary:hover{color:var(--accent)}
+details p,details li{max-width:83ch;font-size:.98rem;line-height:1.95;margin-bottom:1rem}
+details ul{padding-left:1.4rem}
+.table{overflow-x:auto;margin-bottom:1rem}
+table{border-collapse:collapse;min-width:610px;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:.7rem 1rem;text-align:left}
+th{background:#eaede6}
+td:first-child{white-space:nowrap}
+.files{margin-top:1rem;padding-bottom:1.5rem}
+.files div{flex-wrap:wrap;gap:.5rem 2rem}
+.files a{padding:.5rem 0}
+.files small{margin-left:.45rem}
+@media(max-width:1140px){
+  #tabs button{font-size:.85rem;padding-inline:.4rem}
+  .tools{gap:.1rem}
+  .zoom button{min-width:30px}
+}
+@media(max-width:1000px){
+  .desk{grid-template-columns:minmax(0,1fr)}
+  #view{height:clamp(400px,72vw,74svh)}
+  #frames{grid-template-columns:repeat(3,minmax(0,1fr))}
+  aside{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,1fr);column-gap:1.4rem;align-content:start;align-items:start}
+  .picker{grid-column:1/-1}
+  #art,.byline,#caption{grid-column:1}
+  #data{grid-area:2/2/4/3}
+  #pair{grid-area:4/2;align-self:center}
+  .brief{grid-column:1/-1}
+  .jump{display:none}
+}
+@media(max-width:690px){
+  .heading{flex-wrap:wrap;gap:.25rem .85rem;padding:1rem 0 .65rem}
+  .heading h2{font-size:1.55rem}
+  .heading span{font-size:.78rem}
+  .desk{gap:1rem}
+  .tools{margin-bottom:.3rem}
+  #tabs{width:100%;justify-content:space-between}
+  #tabs button{padding-inline:.38rem;min-height:34px}
+  #view{height:clamp(270px,82vw,66svh)}
+  .zoom{width:100%;justify-content:flex-end}
+  #orig{margin-left:auto;padding-left:.25rem;border:none}
+  .zoom button{min-width:42px}
+  .picker{margin-bottom:.45rem}
+  aside{display:block;border-top:1px solid var(--line);padding-top:.75rem}
+  #frames{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem .65rem}
+  #frames a{font-size:.84rem}
+  .part{margin-top:1.5rem;padding-top:1.15rem}
+  .files div{display:grid;gap:.1rem}
+  .files a{display:flex;justify-content:space-between}
+  .brand span{display:none}
+  .utilities{gap:.9rem}
+  .book,.utilities button{font-size:.84rem;gap:.3rem}
+  .issues{justify-content:space-between;gap:0}
+}
+@media(max-width:420px){
+  .utilities svg{display:none}
+  #tabs button{font-size:.8rem;padding-inline:.25rem}
+  .heading h2{font-size:1.36rem}
+}
+@media(max-width:360px){
+  .brand h1{font-size:1.13rem}
+  #tabs button{font-size:.74rem;padding-inline:3px}
+  .heading span{font-size:.72rem}
+}

@@ -191,6 +191,7 @@ dialog::backdrop{background:#101b1aca}
   .issues .overview svg{display:none}
 }
 
-/* Allow all four editions to wrap with the previous book's second navigation. */
+/* Allow the planning map and each edition’s navigation to wrap. */
 .issues{flex-wrap:wrap;row-gap:0}
 @media(max-width:760px){.issues small{display:none}.issues{column-gap:.9rem}}
+@media(max-width:380px){.issues{column-gap:.65rem}.issues span{display:none}}

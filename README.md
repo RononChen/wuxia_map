@@ -2,6 +2,10 @@
 
 [第五轮 · 六栋同题比稿](https://rononchen.github.io/wuxia_map/beijing-05/)　·　[第四轮 · 二十栋建筑新旧对照](https://rononchen.github.io/wuxia_map/beijing-04/)　·　[第三轮 · 六栋建筑](https://rononchen.github.io/wuxia_map/beijing-03/)　·　[第二轮 · 十八栋建筑](https://rononchen.github.io/wuxia_map/)
 
+## [万历北京 · 交互式规划图](https://rononchen.github.io/wuxia_map/beijing-plan/)
+
+在总平面、无标注底图、等高与水系、街巷与望宫和四院放大图之间切换。点选院落可查占地、标高与对应原画，点击「复制链接」可分享当前图纸、选中建筑和视野。下方收录 12 张临时体块机位图、设计说明与[八页图册](https://rononchen.github.io/wuxia_map/beijing-plan/downloads/beijing-plan.pdf)。
+
 ## 第五轮
 
 六栋沿用 Antigravity 的设计提示词与参考图，对照第三轮 Google Flow 选稿与 OpenAI ImageGen 同题稿。可并排、滑动、放大和查看同一处细节。锦衣卫的两幅竖图完整保留，ImageGen 门匾字序与提示有差异。
@@ -63,4 +67,4 @@ GitHub Pages 使用 `main` 分支的 `/docs` 目录。站点使用相对路径�
 - 第四轮复用第二轮的 13 张选稿，另收录 7 张旧图、20 张新稿及 1 张同题稿。原画文件名与署名由 `catalog.js` 指定，局部取景使用 544 × 306 的缩略图坐标。
 - `preview/` 为宽度不超过 1440 像素的 WebP，`thumb/` 为图录缩略图。锦衣卫新稿沿用 768 × 1376 的原始竖幅。
 
-后续对照册按期放在独立目录，保留原有分享地址。发布内容只包含对照图、公开图注与页面文件。
+后续对照册按期放在独立目录，保留原有分享地址。规划图复用第四、第五轮的原画，图纸和公开数据放在 `beijing-plan/` 下。本地工程路径与内部复核记录不发布。
